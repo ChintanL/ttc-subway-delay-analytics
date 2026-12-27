@@ -1,0 +1,36 @@
+Minutes Lost = SUM ( fact_delay[min_delay] )
+
+Delays = SUM ( fact_delay[is_delay] )
+
+Long Delays = SUM ( fact_delay[is_long_delay] )
+
+Long Delay % = DIVIDE ( [Long Delays], [Delays] )
+
+Average Delay = DIVIDE ( [Minutes Lost], [Delays] )
+
+-- dim_date ends on the last day of data, so Jan-Oct 2025 is compared with Jan-Oct 2024
+Minutes Lost PY =
+CALCULATE ( [Minutes Lost], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Minutes Lost YoY % =
+VAR PriorYear = [Minutes Lost PY]
+RETURN
+    DIVIDE ( [Minutes Lost] - PriorYear, PriorYear )
+
+Share of Minutes % =
+DIVIDE (
+    [Minutes Lost],
+    CALCULATE ( [Minutes Lost], ALLSELECTED ( dim_cause ) )
+)
+
+Minutes Lost Rolling 12M =
+VAR Period =
+    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -12, MONTH )
+RETURN
+    DIVIDE ( CALCULATE ( [Minutes Lost], Period ), 12 )
+
+Station Rank =
+IF (
+    HASONEVALUE ( dim_location[location] ),
+    RANKX ( ALLSELECTED ( dim_location[location] ), [Minutes Lost],, DESC, DENSE )
+)

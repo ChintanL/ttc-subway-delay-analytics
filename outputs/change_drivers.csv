@@ -1,0 +1,10 @@
+cause_group,delays_2019,delays_2024,minutes_2019,minutes_2024,change_minutes,from_more_delays,from_longer_delays,share_of_change_pct
+Security and disorder,1212,2739,9295,24983,15688,12819.0,2869.0,54.5
+"Signals, track and power",840,1772,6869,13687,6818,7410.0,-592.0,23.7
+"Alarms, doors and cleanliness",673,1594,2813,7294,4481,4032.0,449.0,15.6
+Medical and injury,934,1050,8733,11457,2724,1175.0,1549.0,9.5
+Fire and smoke,88,67,2248,2647,399,-683.0,1082.0,1.4
+Train equipment,1055,761,5437,5707,270,-1860.0,2130.0,0.9
+Other,644,459,3023,2706,-317,-980.0,663.0,-1.1
+Operators and crew,1198,927,5741,5134,-607,-1400.0,793.0,-2.1
+Weather,109,23,1334,651,-683,-1743.0,1060.0,-2.4

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTC Subway Delay Analytics</title>
+<meta name="claude:search" content="Interactive dashboard of TTC subway delay data from 2018 to October 2025. Filter by year and line to see minutes lost, causes, stations, a weekday and hour heatmap, a responder coverage test and a weekly forecast. A data analytics portfolio project.">
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.1);--s1:#257de0;--s2:#f47230;--good:#006c10;--bad:#b3261e;--wash:#eef4fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--good:#53c556;--bad:#f08a8a;--wash:#1b2735}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--good:#53c556;--bad:#f08a8a;--wash:#1b2735}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 2px}
+p{margin:0}.sub{color:var(--ink2);max-width:72ch}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0;padding:0;list-style:none}
+.finds li{border-top:2px solid var(--ink);padding-top:10px}.finds b{display:block;font-size:16px;margin-bottom:2px}.finds span{color:var(--ink2)}
+.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:0 0 16px}
+label{font-size:13px;color:var(--ink2);display:grid;gap:4px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;min-width:180px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;min-width:0}.wide{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi .v{font-size:30px;font-weight:600;line-height:1.2}.kpi .l{color:var(--ink2);font-size:14px}.kpi .d{font-size:13px;color:var(--ink2)}
+.up{color:var(--bad);font-weight:600}.down{color:var(--good);font-weight:600}
+svg{display:block;width:100%;margin-top:12px;overflow:visible}svg text{fill:var(--ink2);font-size:12px}svg text.st{fill:var(--ink)}
+.hit{fill:transparent}.mark:hover,.mark:focus{filter:brightness(1.12)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
+.scroll{overflow:auto;max-height:280px;margin-top:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;max-width:260px}
+#tip div{color:var(--ink2)}#tip strong{color:var(--ink)}
+footer{color:var(--ink2);font-size:13px;margin-top:24px;max-width:80ch}footer p+p{margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}.finds{grid-template-columns:1fr;gap:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>TTC Subway Delay Analytics</h1>
+<p class="sub">Where the subway loses time, what causes it, and where extra responders would be closest to it. Based on TTC delay logs, January 2018 to October 2025.</p>
+<ul class="finds">
+<li><b>Lost time is up 53% since 2019</b><span>58,109 minutes in January to October 2025, against 37,860 in the same months of 2019.</span></li>
+<li><b>Security incidents drove over half the rise</b><span>They explain about 55% of the extra minutes between 2019 and 2024, mostly from more incidents.</span></li>
+<li><b>Fixed posts only go so far</b><span>The 20 best station shifts would sit near 8% of medical and security delay time. An even spread of the same hours reaches 3%.</span></li>
+</ul>
+<div class="filters">
+<label>Year<select id="year"></select></label>
+<label>Line<select id="line"></select></label>
+</div>
+<section class="kpis" id="kpis" aria-live="polite"></section>
+<section class="grid">
+<div class="card wide"><h2>Minutes lost each month</h2><p class="sub" id="trendsub"></p><svg id="trend"></svg><details><summary>View as table</summary><div class="scroll" id="t-trend"></div></details></div>
+<div class="card"><h2>Minutes lost by cause</h2><p class="sub scope"></p><svg id="cause"></svg><details><summary>View as table</summary><div class="scroll" id="t-cause"></div></details></div>
+<div class="card"><h2>Ten stations with the most minutes lost</h2><p class="sub scope"></p><svg id="station"></svg><details><summary>View all stations as table</summary><div class="scroll" id="t-station"></div></details></div>
+<div class="card wide"><h2>When time is lost</h2><p class="sub">Minutes lost by weekday and hour. <span id="shade"></span> <span class="scope"></span></p><svg id="heat"></svg><details><summary>View as table</summary><div class="scroll" id="t-heat"></div></details></div>
+<div class="card"><h2>Targeted shifts beat an even spread</h2><p class="sub">Share of 2025 medical and security delay time near staffed shifts. Shifts were chosen on 2023–24 data only. Filters do not apply.</p><svg id="cov"></svg><div class="legend"><span><i style="background:var(--s1)"></i>Targeted shifts</span><span><i style="background:var(--s2)"></i>Same hours, spread evenly</span></div><details><summary>View chosen shifts as table</summary><div class="scroll" id="t-cov"></div></details></div>
+<div class="card"><h2>A simple average forecasts almost as well as a model</h2><p class="sub">Delays per week over 52 test weeks, forecast one week ahead. Filters do not apply.</p><svg id="fc"></svg><div class="legend"><span><i style="background:var(--s1)"></i>Actual</span><span><i style="background:var(--s2)"></i>4-week average forecast</span></div><details><summary>View forecast accuracy as table</summary><div class="scroll" id="t-fc"></div></details></div>
+</section>
+<footer>
+<p>A “delay” is a logged incident with more than zero delay minutes. A “long delay” is over 10 minutes, which is this project’s threshold and not a TTC standard. Cause groups are also this project’s own. Minutes are train delay minutes, not passenger time.</p>
+<p>Contains information licensed under the Open Government Licence – Toronto. This is an independent portfolio project and is not affiliated with the TTC or the City of Toronto.</p>
+</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const LINES=[['all','All lines'],['Line 1','Line 1 Yonge-University'],['Line 2','Line 2 Bloor-Danforth'],['Line 3','Line 3 Scarborough (closed 2023)'],['Line 4','Line 4 Sheppard']];
+const fmt=n=>Math.round(n).toLocaleString('en-CA'),kfmt=n=>n>=10000?(n/1000)+'K':n.toLocaleString('en-CA');
+let year='2025',line='all';
+const years=[...new Set(D.months.map(r=>r[0]))];
+const opt=(s,v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)};
+opt($('#year'),'all','All years');years.slice().reverse().forEach(y=>opt($('#year'),y,y==2025?'2025 (Jan to Oct)':y));$('#year').value=year;
+LINES.forEach(l=>opt($('#line'),...l));
+function el(p,t,a={},txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e}
+const tip=$('#tip');
+function show(x,y,head,items){tip.replaceChildren();const h=document.createElement('div');h.textContent=head;tip.append(h);items.forEach(([n,v])=>{const d=document.createElement('div'),b=document.createElement('strong');b.textContent=v;d.append(b,' '+n);tip.append(d)});tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(x+14,innerWidth-r.width-8))+'px';tip.style.top=Math.max(6,y-r.height-12)+'px'}
+const hide=()=>tip.style.display='none';
+function hover(e,head,items){e.setAttribute('tabindex',0);e.setAttribute('role','img');e.setAttribute('aria-label',head+': '+items.map(i=>i[1]+' '+i[0]).join(', '));e.classList.add('mark');e.onpointermove=v=>show(v.clientX,v.clientY,head,items);e.onpointerleave=hide;e.onfocus=()=>{const b=e.getBoundingClientRect();show(b.left+b.width/2,b.top,head,items)};e.onblur=hide}
+function table(sel,head,rows){const t=document.createElement('table'),h=t.createTHead().insertRow();head.forEach(x=>{const c=document.createElement('th');c.scope='col';c.textContent=x;h.append(c)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();r.forEach(x=>tr.insertCell().textContent=typeof x=='number'?x.toLocaleString('en-CA'):x)});$(sel).replaceChildren(t)}
+function ticks(max,n=4){const p=10**Math.floor(Math.log10(max/n||1)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k*n>=max)||p;const a=[];for(let v=0;v<max+s*.999;v+=s)a.push(v);return a}
+function setup(sel,H){const s=$(sel);s.replaceChildren();const W=Math.max(280,s.parentNode.clientWidth-36);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';return[s,W]}
+const okL=l=>line=='all'||l==line,okY=y=>year=='all'||y==year;
+const scope=()=>(year=='all'?'All years':year=='2025'?'January to October 2025':year)+', '+(line=='all'?'all lines':LINES.find(l=>l[0]==line)[1])+'.';
+function sums(y,maxM){let d=0,m=0,l=0;D.months.forEach(r=>{if((y=='all'||r[0]==y)&&r[1]<=maxM&&okL(r[2])){d+=r[4];m+=r[5];l+=r[6]}});return{d,m,l}}
+function kpis(){const mm=year=='2025'?10:12,a=sums(year,mm),b=year=='all'||year==2018?null:sums(year-1,mm);
+const c=[['Minutes lost',fmt(a.m),a.m,b&&b.m],['Delays',fmt(a.d),a.d,b&&b.d],['Delays over 10 minutes',a.d?(100*a.l/a.d).toFixed(1)+'%':'–',100*a.l/a.d,b&&100*b.l/b.d,1],['Average delay',a.d?(a.m/a.d).toFixed(1)+' min':'–',a.m/a.d,b&&b.m/b.d]];
+$('#kpis').replaceChildren(...c.map(([l,v,x,p,pts])=>{const k=document.createElement('div');k.className='card kpi';const mk=(cl,t)=>{const e=document.createElement('div');e.className=cl;e.textContent=t;k.append(e);return e};mk('l',l);mk('v',v);const d=mk('d','');if(p&&isFinite(x)){const ch=pts?x-p:100*(x/p-1),s=document.createElement('span');s.className=ch>0?'up':'down';s.textContent=(ch>0?'▲ ':'▼ ')+Math.abs(ch).toFixed(1)+(pts?' pts':'%');d.append(s,' vs '+(mm==10?'Jan to Oct ':'')+(year-1))}else d.textContent=year=='all'?'2018 to Oct 2025':a.d?'First year of data':'No service';return k}))}
+function lineChart(sel,H,pts,series,xl,o={}){const[s,W]=setup(sel,H),L=44,R=o.right||12,T=10,B=26,mx=Math.max(...pts.flatMap(p=>series.map(q=>p[q.k]||0)))||1,tk=ticks(mx),top=tk.at(-1),X=i=>L+i*(W-L-R)/(pts.length-1),Y=v=>H-B-v*(H-T-B)/top;
+if(o.band){const[i,j]=o.band;el(s,'rect',{x:X(i)-3,y:T,width:X(j)-X(i)+6,height:H-T-B,fill:'var(--wash)'})}
+tk.forEach(v=>{el(s,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'});el(s,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},kfmt(v)+(o.unit||''))});
+xl(W).forEach(([i,t])=>el(s,'text',{x:X(i),y:H-6,'text-anchor':i==0?'start':i==pts.length-1?'end':'middle'},t));
+series.forEach(q=>{let d='',on=0;pts.forEach((p,i)=>{if(p[q.k]==null){on=0;return}d+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(p[q.k]).toFixed(1);on=1});el(s,'path',{d,fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round',opacity:q.o||1});if(q.end)el(s,'text',{class:'st',x:W-R+6,y:Y(pts.at(-1)[q.k])+4},q.end(pts.at(-1)[q.k]))});
+const ch=el(s,'line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'}),h=el(s,'rect',{class:'hit',x:L,y:0,width:W-L-R,height:H-B,tabindex:0,role:'img','aria-label':o.label});let cur=pts.length-1;
+const at=(i,y)=>{cur=i;ch.setAttribute('x1',X(i));ch.setAttribute('x2',X(i));ch.setAttribute('visibility','visible');const b=s.getBoundingClientRect();show(b.left+X(i)*b.width/W,y??b.top+40,pts[i].name,series.filter(q=>pts[i][q.k]!=null).map(q=>[q.n,(o.unit?pts[i][q.k].toFixed(1):fmt(pts[i][q.k]))+(o.unit||'')]))},off=()=>{hide();ch.setAttribute('visibility','hidden')};
+h.onpointermove=e=>{const b=s.getBoundingClientRect();at(Math.max(0,Math.min(pts.length-1,Math.round(((e.clientX-b.left)*W/b.width-L)/((W-L-R)/(pts.length-1))))),e.clientY)};h.onpointerleave=off;h.onblur=off;h.onfocus=()=>at(cur);h.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();at(Math.max(0,Math.min(pts.length-1,cur+k)))}}}
+function trend(){const m=new Map();D.months.forEach(r=>{const k=r[0]*12+r[1]-1;if(!m.has(k))m.set(k,0);if(okL(r[2]))m.set(k,m.get(k)+r[5])});const ks=[...m.keys()].sort((a,b)=>a-b),v=ks.map(k=>m.get(k)),closed=k=>line=='Line 3'&&k>2023*12+6;
+const p=ks.map((k,i)=>({name:MON[k%12]+' '+Math.floor(k/12),m:closed(k)?null:v[i],r:i<11||closed(k)?null:v.slice(i-11,i+1).reduce((a,b)=>a+b)/12}));
+const band=year=='all'?null:[ks.indexOf(year*12),Math.min(ks.length-1,ks.indexOf(year*12)+11)];if(band&&year==2025)band[1]=ks.length-1;
+$('#trendsub').textContent=LINES.find(l=>l[0]==line)[1]+'. The bold line is the average of the last 12 months'+(band?`, and the shaded band is ${year}.`:'.');
+lineChart('#trend',260,p,[{k:'m',n:'minutes in the month',c:'var(--s1)',o:.45},{k:'r',n:'12-month average',c:'var(--s1)'}],W=>ks.map((k,i)=>[i,k]).filter(x=>x[1]%12==0&&(W>560||x[1]/12%2==0)).map(x=>[x[0],x[1]/12]),{band,label:'Minutes lost each month. Use the arrow keys to read values.'});
+table('#t-trend',['Month','Minutes lost','12-month average'],p.filter(x=>x.m!=null).map(x=>[x.name,x.m,x.r==null?'–':Math.round(x.r)]))}
+function bars(sel,rows,lab){const rh=30,[s,W]=setup(sel,Math.max(1,rows.length)*rh+6),L=Math.min(lab,W*.5),mx=Math.max(1,...rows.map(r=>r.m));if(!rows.length)el(s,'text',{x:0,y:20},'No delays in this selection');
+rows.forEach((r,i)=>{const y=i*rh+6,w=Math.max(4,(W-L-58)*r.m/mx);let t=el(s,'text',{class:'st',x:L-8,y:y+14,'text-anchor':'end'},r.n);let n=r.n;while(t.getComputedTextLength()>L-10&&n.length>4){n=n.slice(0,-1);t.textContent=n.trim()+'…'}
+el(s,'text',{x:L+w+6,y:y+14},fmt(r.m));hover(el(s,'path',{d:`M${L} ${y}h${w-4}q4 0 4 4v12q0 4-4 4h${4-w}z`,fill:'var(--s1)'}),r.n,[['minutes lost',fmt(r.m)],['delays',fmt(r.d)],['over 10 minutes',(100*r.l/r.d).toFixed(1)+'%']])})}
+function group(src,kf,skip){const m={};src.forEach(r=>{if(okY(r[0])&&okL(r[skip])){const k=r[kf],n=r.length;(m[k]??={n:k,d:0,m:0,l:0});m[k].d+=r[n-3];m[k].m+=r[n-2];m[k].l+=r[n-1]}});return Object.values(m).sort((a,b)=>b.m-a.m)}
+const toRow=r=>[r.n,r.m,r.d,+(r.m/r.d).toFixed(1),(100*r.l/r.d).toFixed(1)+'%'],TH=['Minutes lost','Delays','Average delay','Over 10 min'];
+function heat(){const h={};let mx=1;D.heat.forEach(r=>{if(okY(r[0])&&okL(r[1])){const k=r[2]+'-'+r[3];h[k]=(h[k]||0)+r[4];mx=Math.max(mx,h[k])}});const hrs=[...Array(21).keys()].map(i=>(i+5)%24),rh=28,[s,W]=setup('#heat',7*rh+26),L=36,cw=(W-L)/hrs.length;
+const dark=getComputedStyle(document.documentElement).getPropertyValue('--surface').trim()!='#fff',ramp=['#cce3fd','#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac','#0e3d7e'];if(dark)ramp.reverse();$('#shade').textContent=(dark?'Lighter':'Darker')+' blue means more.';
+DAY.forEach((d,i)=>{el(s,'text',{x:0,y:i*rh+18},d);hrs.forEach((x,j)=>{const v=h[(i+1)+'-'+x]||0;hover(el(s,'rect',{x:L+j*cw,y:i*rh,width:cw-2,height:rh-2,rx:3,fill:v?ramp[Math.min(6,Math.floor(7*v/mx))]:'var(--grid)'}),`${d} ${String(x).padStart(2,0)}:00`,[['minutes lost',fmt(v)]])})});
+hrs.forEach((x,j)=>{if(j%(W<560?4:2)==0)el(s,'text',{x:L+j*cw+cw/2-1,y:7*rh+16,'text-anchor':'middle'},x+'h')});
+table('#t-heat',['Day',...hrs.map(x=>x+'h')],DAY.map((d,i)=>[d,...hrs.map(x=>h[(i+1)+'-'+x]||0)]))}
+function draw(){hide();document.querySelectorAll('.scope').forEach(e=>e.textContent=scope());kpis();trend();const c=group(D.months,3,2),st=group(D.stations,2,1);bars('#cause',c,230);bars('#station',st.slice(0,10),170);table('#t-cause',['Cause',...TH],c.map(toRow));table('#t-station',['Station',...TH],st.map(toRow));heat();
+const cv=[{name:'No shifts',a:0,b:0},...D.coverage.map(r=>({name:`Top ${r[0]} shifts (${fmt(r[4])} hours a week)`,a:r[6],b:r[5]}))];
+lineChart('#cov',250,cv,[{k:'a',n:'targeted',c:'var(--s1)',end:v=>v.toFixed(0)+'%'},{k:'b',n:'spread evenly',c:'var(--s2)',end:v=>v.toFixed(0)+'%'}],W=>[[0,'0'],[25,'25'],[50,'50 shifts'],[75,'75'],[100,'100']],{unit:'%',right:40,label:'Share of delay time covered by number of shifts. Use the arrow keys to read values.'});
+table('#t-cov',['Station','Days','Shift','Total hours','Targeted','Even spread'],D.coverage.map(r=>[r[1],r[2],r[3],r[4],r[6]+'%',r[5]+'%']));
+const f=D.forecast.map(r=>({name:'Week of '+r[0],a:r[1],b:r[2]})),fl=i=>MON[+D.forecast[i][0].slice(5,7)-1]+' '+D.forecast[i][0].slice(0,4);
+lineChart('#fc',250,f,[{k:'a',n:'actual delays',c:'var(--s1)'},{k:'b',n:'forecast',c:'var(--s2)'}],W=>[0,17,34,51].map(i=>[i,fl(i)]),{label:'Actual and forecast delays per week. Use the arrow keys to read values.'});
+table('#t-fc',['Method','Average error (delays)','Average error (%)','Bias'],D.scores)}
+$('#year').onchange=e=>{year=e.target.value;draw()};$('#line').onchange=e=>{line=e.target.value;draw()};
+let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(draw,120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);draw();
+</script>
+</body>
+</html>

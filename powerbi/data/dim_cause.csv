@@ -1,0 +1,213 @@
+cause_key,code,description,cause_group
+1,ERAC,Air conditioning,Train equipment
+2,ERBO,Body,Train equipment
+3,ERCD,Consequential delay (2nd delay same fault),Train equipment
+4,ERCO,Couplers,Train equipment
+5,ERDB,Disc brakes,Train equipment
+6,ERDO,Door problems - faulty equipment,Train equipment
+7,ERHV,High voltage,Train equipment
+8,ERLT,Lighting system,Train equipment
+9,ERLV,Low voltage,Train equipment
+10,ERME,Rail cars and shops maintenance error - (human),Train equipment
+11,ERNEA,No equipment available,Train equipment
+12,ERNT,Equipment - no trouble found,Train equipment
+13,ERO,Rail cars and shops other,Train equipment
+14,ERPR,Propulsion system,Train equipment
+15,ERRA,Radio,Train equipment
+16,ERTB,Track brakes,Train equipment
+17,ERTC,Train control - vobc,Train equipment
+18,ERTL,Trainline system,Train equipment
+19,ERTR,Trucks,Train equipment
+20,ERVE,Vehicle,Train equipment
+21,ERWA,Warning alarm systems,Train equipment
+22,ERWS,Wind shield,Train equipment
+23,EUAC,Air conditioning,Train equipment
+24,EUAL,Alternating current,Train equipment
+25,EUATC,Automatic train control rail cars and shops equipment,Train equipment
+26,EUBK,Brakes,Train equipment
+27,EUBO,Body,Train equipment
+28,EUCA,Compressed air,Train equipment
+29,EUCD,Rail cars and shops consequential delay (second delay same fault - no intervention),Train equipment
+30,EUCO,Couplers,Train equipment
+31,EUDO,Door problems re:faulty equipment,Train equipment
+32,EUECD,Ecd/line mechanic related,Train equipment
+33,EUHV,High voltage,Train equipment
+34,EULT,Lighting systems,Train equipment
+35,EULV,Low voltage,Train equipment
+36,EUME,Rail cars and shops maintenance error (human error - no equip.fault),Train equipment
+37,EUNEA,No equipment available,Train equipment
+38,EUNT,Equipment - no trouble found,Train equipment
+39,EUO,Rail cars and shops other,Train equipment
+40,EUOE,"Rail cars and shops operator error (signal violation, platform overshoot, etc)",Train equipment
+41,EUOPO,One-person train operation (rail cars and shops) non-train door monitoring,Train equipment
+42,EUPI,T-1 propulsion system,Train equipment
+43,EUSC,Speed control equipment,Train equipment
+44,EUTAC,Not in the published code list,Other
+45,EUTL,Trainline system,Train equipment
+46,EUTM,Traction motors,Train equipment
+47,EUTR,Trucks,Train equipment
+48,EUTRD,Toronto rocket cab doors,Train equipment
+49,EUVA,Warning/alarm system/passenger security system,Train equipment
+50,EUVE,Work vehicle,Train equipment
+51,EUYRD,Yard/carhouse related problems,Train equipment
+52,MFO,Not in the published code list,Other
+53,MRCL,Divisional clerk related,Operators and crew
+54,MRD,Door problems - passenger related,"Alarms, doors and cleanliness"
+55,MRDD,Door problems - debris related,"Alarms, doors and cleanliness"
+56,MRESA,No operator immediately available,Operators and crew
+57,MRFS,Fire/smoke plan b - source external to TTC,Fire and smoke
+58,MRIE,Injured employee,Operators and crew
+59,MRLD,Labour dispute - subway,Other
+60,MRNOA,No operator immediately available - not ESA related,Operators and crew
+61,MRO,Miscellaneous other,Other
+62,MRPAA,Passenger assistance alarm activated - no trouble found,"Alarms, doors and cleanliness"
+63,MRPLA,Fire/smoke plan a,Fire and smoke
+64,MRPLB,Fire/smoke plan b,Fire and smoke
+65,MRPLC,Fire/smoke plan c,Fire and smoke
+66,MRPR1,Priority one - train in contact with person,Medical and injury
+67,MRSAN,Unsanitary vehicle,"Alarms, doors and cleanliness"
+68,MRSTM,Scheduled track maintenance,Other
+69,MRTO,Timeout,Other
+70,MRUI,Injured or ill customer (on train) - transported,Medical and injury
+71,MRUIR,Injured or ill customer (on train) - medical aid refused,Medical and injury
+72,MRWEA,Weather reports / related delays,Weather
+73,MTAFR,Not in the published code list,Other
+74,MTO,Not in the published code list,Other
+75,MTUI,Not in the published code list,Other
+76,MUATC,Automatic train control project,"Signals, track and power"
+77,MUCL,Divisional clerk related,Operators and crew
+78,MUCP,Closures - planned,Other
+79,MUCSA,No collector available- ESA related,Operators and crew
+80,MUD,Door problems - passenger related,"Alarms, doors and cleanliness"
+81,MUDD,Door problems - debris related,"Alarms, doors and cleanliness"
+82,MUEC,Engineeering & construction related,Other
+83,MUESA,No operator/crew available - ESA related,Operators and crew
+84,MUFM,Force majeure- - delay over 90 min. re: weather or major event,Weather
+85,MUFS,Fire/smoke plan b - source external to TTC,Fire and smoke
+86,MUGD,Miscellaneous general subway line delays,Other
+87,MUI,Injured/ill customer on train - transported,Medical and injury
+88,MUIE,Injured employees,Operators and crew
+89,MUIR,Injured/ill customer on train - medical aid refused,Medical and injury
+90,MUIRS,Injured/ill customer in station - medical aid refused,Medical and injury
+91,MUIS,Injured/ill customer in station - transported,Medical and injury
+92,MUNCA,No collector available - non ESA related,Operators and crew
+93,MUNOA,No operator available - non ESA related,Operators and crew
+94,MUO,Miscellaneous other,Other
+95,MUODC,Overhead door contacted,Other
+96,MUPAA,Passenger assistance alarm - no trouble found,"Alarms, doors and cleanliness"
+97,MUPF,External power failure,"Signals, track and power"
+98,MUPLA,Fire/smoke plan a,Fire and smoke
+99,MUPLB,Fire/smoke plan b - source TTC (track level),Fire and smoke
+100,MUPLC,Fire smoke plan c,Fire and smoke
+101,MUPR1,Priority one - train in contact with person,Medical and injury
+102,MUSAN,Unsanitary vehicle,"Alarms, doors and cleanliness"
+103,MUSC,Si speed control,Other
+104,MUTD,Training dept. related delays,Operators and crew
+105,MUTO,Miscellaneous transportation other (employee non-chargeable),Other
+106,MUWEA,Weather reports / related problems,Weather
+107,MUWR,Work refusal,Operators and crew
+108,PREL,Escalator/elevator incident,Medical and injury
+109,PRO,Other,"Signals, track and power"
+110,PRS,Vcc/rciu/ccr,"Signals, track and power"
+111,PRSA,Axle counter related,"Signals, track and power"
+112,PRSL,Loop related failures,"Signals, track and power"
+113,PRSO,Signals other,"Signals, track and power"
+114,PRSP,Signals power supply related,"Signals, track and power"
+115,PRST,Station stairway incident,Medical and injury
+116,PRSW,Switch related,"Signals, track and power"
+117,PRTST,Signals - train stops,"Signals, track and power"
+118,PRW,Rail defect/fastenings/power rail,"Signals, track and power"
+119,PUATC,Automatic train control signals other,"Signals, track and power"
+120,PUCBI,Central logic controller failure,"Signals, track and power"
+121,PUCSC,Signal control,"Signals, track and power"
+122,PUCSS,Central office signalling system (css),"Signals, track and power"
+123,PUDCS,Data communications system failure,"Signals, track and power"
+124,PUEME,Electrical - maintenance error,"Signals, track and power"
+125,PUEO,Electrical - other,"Signals, track and power"
+126,PUEWZ,Electrical - work zone problems,"Signals, track and power"
+127,PUMEL,Any escl. or elev. incident - transported or medical aid declined,Medical and injury
+128,PUMO,Plant maintenance - other,Other
+129,PUMST,Any stairway incident - transported or medical aid declined,Medical and injury
+130,PUOPO,One-person train operation (communications) train door monitoring,"Signals, track and power"
+131,PUSAC,Signals axle counter block failure,"Signals, track and power"
+132,PUSBE,Beacon failure,"Signals, track and power"
+133,PUSCA,Scada related problems,"Signals, track and power"
+134,PUSCR,Subway car radio fault,"Signals, track and power"
+135,PUSI,Signal or related components failure,"Signals, track and power"
+136,PUSIO,Smart io failure,"Signals, track and power"
+137,PUSIS,Signals track weather related issues,Weather
+138,PUSNT,Signal problem - no trouble found,"Signals, track and power"
+139,PUSO,Signals - other,"Signals, track and power"
+140,PUSRA,Subway radio system problems,"Signals, track and power"
+141,PUSSW,Track switch failure - s/e/c related problem,"Signals, track and power"
+142,PUSTC,Signals - track circuit problems,"Signals, track and power"
+143,PUSTP,Traction power or related components failure,"Signals, track and power"
+144,PUSTS,Signals - train stops,"Signals, track and power"
+145,PUSWZ,Work zone problems - signals,"Signals, track and power"
+146,PUSZC,Signals zone controller failure,"Signals, track and power"
+147,PUTCD,Track and structure contractor problems,"Signals, track and power"
+148,PUTD,Debris at track level - controllable,"Signals, track and power"
+149,PUTDN,Debris at track level - non-controllable,"Signals, track and power"
+150,PUTIJ,Insulated joint related problem,"Signals, track and power"
+151,PUTIS,Ice/snow related problem,Weather
+152,PUTNT,Track and structure related problem - no trouble found,"Signals, track and power"
+153,PUTO,Track and structure other,"Signals, track and power"
+154,PUTOE,"Track and structure operator related problem (violations, overshoots, etc.)","Signals, track and power"
+155,PUTR,Rail related problem,"Signals, track and power"
+156,PUTS,Structure related problem,"Signals, track and power"
+157,PUTSC,Signals-control problem-track,"Signals, track and power"
+158,PUTSM,Track switch failure - track and structure related problem,"Signals, track and power"
+159,PUTTC,Track circuit problems re:defective bolts/bonding,"Signals, track and power"
+160,PUTTP,Traction power rail related problems,"Signals, track and power"
+161,PUTWZ,Work zones problems - track,"Signals, track and power"
+162,SRAE,Assault / employee involved,Security and disorder
+163,SRAP,Assault / patron involved,Security and disorder
+164,SRBT,Bomb threat,Security and disorder
+165,SRCOL,Collector booth alarm activated,Security and disorder
+166,SRDP,Disorderly patron,Security and disorder
+167,SREAS,Emergency alarm station activation,Security and disorder
+168,SRO,Passenger other,Security and disorder
+169,SRSA,Sexual assault,Security and disorder
+170,SRUT,Unauthorized at track level,Security and disorder
+171,STDP,Not in the published code list,Other
+172,STO,Not in the published code list,Other
+173,SUAE,Assault / employee involved,Security and disorder
+174,SUAP,Assault / patron involved,Security and disorder
+175,SUBT,Bomb threat,Security and disorder
+176,SUCOL,Collector booth hold-up alarm activated,Security and disorder
+177,SUDP,Disorderly patron,Security and disorder
+178,SUEAS,Emergency alarm activated - no trouble found,Security and disorder
+179,SUG,Graffiti / scratchiti,Security and disorder
+180,SUO,Security other,Security and disorder
+181,SUPD,Not in the published code list,Other
+182,SUPOL,Held by police - non TTC related,Security and disorder
+183,SUROB,Robbery,Security and disorder
+184,SUSA,Assault / sexual,Security and disorder
+185,SUSP,Suspicious package,Security and disorder
+186,SUUT,Unauthorized at track level,Security and disorder
+187,TRNCA,Not in the published code list,Other
+188,TRNIP,Operator not in position,Operators and crew
+189,TRNOA,No operator immediately available,Operators and crew
+190,TRO,Transportation department - other,Operators and crew
+191,TRSET,Train controls improperly shut down,Operators and crew
+192,TRST,Storm trains,Weather
+193,TRTC,Transit control related problems,Operators and crew
+194,TUATC,Automatic train control operator related,Operators and crew
+195,TUCC,Transit control related - tower controller error,Operators and crew
+196,TUDOE,Doors open in error,Operators and crew
+197,TUKEY,Two drum switch keys in train,Operators and crew
+198,TUML,Mainline storage,Operators and crew
+199,TUMVS,Operator violated signal,Operators and crew
+200,TUNCA,No collector available,Operators and crew
+201,TUNIP,Operator not in position,Operators and crew
+202,TUNOA,No operator available,Operators and crew
+203,TUO,Transportation other,Operators and crew
+204,TUOPO,One-person train operation operator related,Operators and crew
+205,TUOS,Operator overshot platform,Operators and crew
+206,TUS,Unable to maintain schedule,Operators and crew
+207,TUSC,Operator overspeed,Operators and crew
+208,TUSET,Controls improperly blown down,Operators and crew
+209,TUST,Storm trains,Weather
+210,TUSUP,Supervisory error,Operators and crew
+211,TUUR,Unauthorized train reversal by operator,Operators and crew
+212,XXXXX,Not in the published code list,Other

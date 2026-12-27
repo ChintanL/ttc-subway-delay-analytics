@@ -1,0 +1,80 @@
+location_key,location,location_type
+1,Bathurst,Station
+2,Bay,Station
+3,Bayview,Station
+4,Bessarion,Station
+5,Between stations,Between stations
+6,Bloor-Yonge,Station
+7,Broadview,Station
+8,Castle Frank,Station
+9,Chester,Station
+10,Christie,Station
+11,College,Station
+12,Coxwell,Station
+13,Davisville,Station
+14,Don Mills,Station
+15,Donlands,Station
+16,Downsview Park,Station
+17,Dufferin,Station
+18,Dundas,Station
+19,Dundas West,Station
+20,Dupont,Station
+21,Eglinton,Station
+22,Eglinton West,Station
+23,Ellesmere,Station
+24,Finch,Station
+25,Finch West,Station
+26,Glencairn,Station
+27,Greenwood,Station
+28,High Park,Station
+29,Highway 407,Station
+30,Islington,Station
+31,Jane,Station
+32,Keele,Station
+33,Kennedy,Station
+34,King,Station
+35,Kipling,Station
+36,Lansdowne,Station
+37,Lawrence,Station
+38,Lawrence East,Station
+39,Lawrence West,Station
+40,Leslie,Station
+41,Line-wide,Line-wide
+42,Main Street,Station
+43,McCowan,Station
+44,Midland,Station
+45,Museum,Station
+46,North York Centre,Station
+47,Old Mill,Station
+48,Osgoode,Station
+49,Ossington,Station
+50,Pape,Station
+51,Pioneer Village,Station
+52,Queen,Station
+53,Queen's Park,Station
+54,Rosedale,Station
+55,Royal York,Station
+56,Runnymede,Station
+57,Scarborough Centre,Station
+58,Sheppard West,Station
+59,Sheppard-Yonge,Station
+60,Sherbourne,Station
+61,Spadina,Station
+62,St Andrew,Station
+63,St Clair,Station
+64,St Clair West,Station
+65,St George,Station
+66,St Patrick,Station
+67,Summerhill,Station
+68,Union,Station
+69,Unmapped,Unmapped
+70,Vaughan Metropolitan Centre,Station
+71,Victoria Park,Station
+72,Warden,Station
+73,Wellesley,Station
+74,Wilson,Station
+75,Woodbine,Station
+76,Yard or carhouse,Yard
+77,York Mills,Station
+78,York University,Station
+79,Yorkdale,Station

@@ -1,0 +1,12 @@
+check_name,value,status
+Fact rows equal deduplicated rows,0.0,PASS
+Delay minutes reconcile to staging after duplicates,0.0,PASS
+Months with no records,0.0,PASS
+Negative delay or gap values,0.0,PASS
+Raw rows,161685.0,INFO
+Exact duplicate rows removed,229.0,INFO
+Raw station spellings,1335.0,INFO
+Rows with a location that could not be mapped,861.0,INFO
+Rows with an unknown line,289.0,INFO
+Rows with a code missing from the published list,99.0,INFO
+Rows logged with zero delay minutes,99281.0,INFO

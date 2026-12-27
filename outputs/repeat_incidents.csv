@@ -1,0 +1,10 @@
+cause_group,delays,repeats,repeat_pct,repeat_minutes
+Weather,493,106,21.5,478
+Operators and crew,10503,1093,10.4,3999
+"Signals, track and power",9741,640,6.6,4137
+Other,4055,91,2.2,460
+Fire and smoke,517,10,1.9,478
+Security and disorder,15142,237,1.6,2780
+Train equipment,6840,57,0.8,265
+"Alarms, doors and cleanliness",7689,27,0.4,113
+Medical and injury,6304,23,0.4,141
